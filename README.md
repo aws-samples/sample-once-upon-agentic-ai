@@ -35,6 +35,7 @@ The agents run on Amazon Bedrock by default (Claude Sonnet 4.6). You need AWS cr
 | 6. Web Interface Testing | [web UI](https://aws-samples.github.io/sample-once-upon-agentic-ai/) | Play with your Game Master through the browser |
 | 7. The Enchanted Armour - Strands harness (optional) | [`7_strands_harness/`](7_strands_harness/) | The Game Master API rebuilt with `create_harness()` |
 | 8. Push to Production with AgentCore | [`8_agentcore_production/`](8_agentcore_production/) | The dice server, the Character Agent, the Rules Agent and the Game Master deployed to AgentCore Runtime with the `agentcore` CLI, IAM-signed MCP and A2A calls, characters and conversation in AgentCore Memory, rules in a managed knowledge base |
+| 9. A Shared Adventure - Multiplayer (optional extension) | [`9_multiplayer_production/`](9_multiplayer_production/) | A shared multiplayer campaign backend that reuses the Chapter 8 Game Master Runtime and Characters Memory |
 | Final cleanup | [instructions](https://catalog.us-east-1.prod.workshops.aws/workshops/e1493217-4bc7-42f4-87d9-e231acd743bc/en-US/cleanup) | Stop your services, remove the chapter 8 AWS resources and delete the generated files |
 
 Complete the chapters in order: each one reuses what the previous one built. Chapter 7 is optional: chapter 8 starts again from the chapter 5 code.

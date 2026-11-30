@@ -59,8 +59,6 @@ class MultiplayerStack(Stack):
         if player_requests_per_minute < 1 or player_turns_per_minute < 1:
             raise ValueError("PLAYER_REQUESTS_PER_MINUTE and PLAYER_TURNS_PER_MINUTE must be positive integers.")
 
-        # One on-demand table stores the visible chat feed and the conditional turn lock.
-        # The actual campaign conversation and character sheets remain in AgentCore.
         campaign_table = dynamodb.Table(
             self,
             "CampaignDataTable",
@@ -122,9 +120,6 @@ class MultiplayerStack(Stack):
             reserved_concurrent_executions=reserved_concurrent_executions,
         )
 
-        # Least-privilege access to the shared campaign table. The Lambda can
-        # read player token hashes, query the shared feed, and mutate only the
-        # lock/counter/message records used by this handler.
         backend.add_to_role_policy(
             iam.PolicyStatement(
                 actions=["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:Query"],
@@ -132,8 +127,6 @@ class MultiplayerStack(Stack):
             )
         )
 
-        # Agent invocation is limited to the one Game Master Runtime and its
-        # DEFAULT endpoint. Character reads are limited to the existing Memory.
         backend.add_to_role_policy(
             iam.PolicyStatement(
                 actions=["bedrock-agentcore:InvokeAgentRuntime"],
