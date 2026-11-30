@@ -1,0 +1,3 @@
+# Pin the SDK used by the deployed Lambda. It includes the AgentCore Runtime
+# operations used by this chapter and avoids relying on Lambda's managed SDK.
+boto3==1.43.18
