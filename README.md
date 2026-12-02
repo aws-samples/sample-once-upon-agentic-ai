@@ -26,15 +26,15 @@ The agents run on Amazon Bedrock by default (Claude Sonnet 4.6). You need AWS cr
 
 | Chapter | Folder | What you build |
 |---|---|---|
-| 0. An Unexpected Adventure | [instructions](https://catalog.us-east-1.prod.workshops.aws/workshops/e1493217-4bc7-42f4-87d9-e231acd743bc/en-US/0-pre-requisites) | Set up Python, uv and this repository |
-| 1. The Art of Agent Summoning | [`1_strands_basics/`](1_strands_basics/) | Your first agent, a system prompt, debug logs |
-| 2. The Adventurer's Arsenal - Vended Tools | [`2_vended_tools/`](2_vended_tools/) | Tools that ship with the SDK (vended tools): `http_request` on the Open5e API; bonus: `shell` + `file_editor` gated by `HumanInTheLoop` |
-| 3. The Art of Magical Forging | [`3_custom_tools/`](3_custom_tools/) | Your own `@tool`: the dice roller |
-| 4. Planar Portals - MCP | [`4_mcp_integration/`](4_mcp_integration/) | The same dice roller served over MCP, and an agent that consumes it |
-| 5. The Grand Alliance - A2A | [`5_a2a_integration/`](5_a2a_integration/) | Rules Agent + Character Agent over A2A, a Game Master orchestrator with structured output |
-| 6. Web Interface Testing | [web UI](https://aws-samples.github.io/sample-once-upon-agentic-ai/) | Play with your Game Master through the browser |
-| 7. The Enchanted Armour - Strands harness (optional) | [`7_strands_harness/`](7_strands_harness/) | The Game Master API rebuilt with `create_harness()` |
-| 8. Push to Production with AgentCore | [`8_agentcore_production/`](8_agentcore_production/) | The dice server, the Character Agent, the Rules Agent and the Game Master deployed to AgentCore Runtime with the `agentcore` CLI, IAM-signed MCP and A2A calls, characters and conversation in AgentCore Memory, rules in a managed knowledge base |
+| 0. An unexpected adventure | [instructions](https://catalog.us-east-1.prod.workshops.aws/workshops/e1493217-4bc7-42f4-87d9-e231acd743bc/en-US/0-pre-requisites) | Set up Python, uv and this repository |
+| 1. Creating your first agent | [`1_strands_basics/`](1_strands_basics/) | Your first agent, a system prompt, debug logs |
+| 2. Vended tools - The adventurer's arsenal | [`2_vended_tools/`](2_vended_tools/) | Tools that ship with the SDK (vended tools): `http_request` on the Open5e API; bonus: `shell` + `file_editor` gated by `HumanInTheLoop` |
+| 3. Creating custom tools | [`3_custom_tools/`](3_custom_tools/) | Your own `@tool`: the dice roller |
+| 4. MCP integration (Model Context Protocol) | [`4_mcp_integration/`](4_mcp_integration/) | The same dice roller served over MCP, and an agent that consumes it |
+| 5. Agent-to-Agent communication | [`5_a2a_integration/`](5_a2a_integration/) | Rules Agent + Character Agent over A2A, a Game Master orchestrator with structured output |
+| 6. Web interface testing | [web UI](https://aws-samples.github.io/sample-once-upon-agentic-ai/) | Play with your Game Master through the browser |
+| 7. The enchanted armour - Strands harness (optional) | [`7_strands_harness/`](7_strands_harness/) | The Game Master API rebuilt with `create_harness()` |
+| 8. Push to production with AgentCore | [`8_agentcore_production/`](8_agentcore_production/) | The dice server, the Character Agent, the Rules Agent and the Game Master deployed to AgentCore Runtime with the `agentcore` CLI, IAM-signed MCP and A2A calls, characters and conversation in AgentCore Memory, rules in a managed knowledge base |
 | Final cleanup | [instructions](https://catalog.us-east-1.prod.workshops.aws/workshops/e1493217-4bc7-42f4-87d9-e231acd743bc/en-US/cleanup) | Stop your services, remove the chapter 8 AWS resources and delete the generated files |
 
 Complete the chapters in order: each one reuses what the previous one built. Chapter 7 is optional: chapter 8 starts again from the chapter 5 code.
