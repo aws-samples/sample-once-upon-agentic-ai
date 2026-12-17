@@ -50,3 +50,8 @@ dev = [
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
 ]
+
+[tool.uv]
+# chromadb's default ONNX embedding calls Tokenizer.enable_truncation(), which tokenizers 1.0
+# removed. chromadb only asks for tokenizers>=0.13.2, so cap it here until chromadb supports 1.0.
+constraint-dependencies = ["tokenizers<1"]
