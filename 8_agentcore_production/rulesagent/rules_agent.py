@@ -33,7 +33,20 @@ def query_rules(query: str) -> str:
     Returns:
         The matching passages, each prefixed with its page reference, separated by blank lines.
     """
-    # TODO: Step 1 - Retrieve the 3 passages closest to the query from the knowledge base and prefix each one with its page number
+    response = knowledge_base.retrieve(
+        knowledgeBaseId=KNOWLEDGE_BASE_ID,
+        retrievalQuery={"text": query},
+        retrievalConfiguration={
+            "vectorSearchConfiguration": {"numberOfResults": 3}
+        }
+    )
+    passages = []
+    for result in response.get("retrievalResults", []):
+        content = result.get("content", {}).get("text", "")
+        metadata = result.get("metadata", {})
+        page = metadata.get("page", "?")
+        passages.append(f"[Page {page}] {content}")
+    return "\n\n".join(passages)
 
 def create_agent(context_id: str) -> Agent:
     return Agent(
@@ -45,5 +58,5 @@ def create_agent(context_id: str) -> Agent:
     )
 
 if __name__ == "__main__":
-    # TODO: Step 2 - Serve the create_agent factory with serve_a2a on all interfaces, with the agent card of an A2AServer built on the same factory
-    pass
+    a2a_server = A2AServer(agent_factory=create_agent)
+    serve_a2a(a2a_server, host="0.0.0.0")
