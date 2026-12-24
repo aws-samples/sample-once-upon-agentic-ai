@@ -1,0 +1,108 @@
+{
+  "$schema": "https://schema.agentcore.aws.dev/v1/agentcore.json",
+  "name": "gameprod",
+  "version": 1,
+  "managedBy": "CDK",
+  "tags": {
+    "agentcore:created-by": "agentcore-cli",
+    "agentcore:project-name": "gameprod"
+  },
+  "runtimes": [
+    {
+      "name": "diceserver",
+      "build": "CodeZip",
+      "entrypoint": "dice_roll_mcp_server.py",
+      "codeLocation": "../diceserver/",
+      "runtimeVersion": "PYTHON_3_14",
+      "networkMode": "PUBLIC",
+      "instrumentation": {
+        "enableOtel": false
+      },
+      "protocol": "MCP"
+    },
+    {
+      "name": "characteragent",
+      "build": "CodeZip",
+      "entrypoint": "character_agent.py",
+      "codeLocation": "../characteragent/",
+      "runtimeVersion": "PYTHON_3_14",
+      "networkMode": "PUBLIC",
+      "protocol": "A2A"
+    },
+    {
+      "name": "rulesagent",
+      "build": "CodeZip",
+      "entrypoint": "rules_agent.py",
+      "codeLocation": "../rulesagent/",
+      "runtimeVersion": "PYTHON_3_14",
+      "envVars": [
+        {
+          "name": "KNOWLEDGE_BASE_RULES_ID",
+          "value": "DVOISBVGJW"
+        }
+      ],
+      "networkMode": "PUBLIC",
+      "protocol": "A2A"
+    },
+    {
+      "name": "gamemaster",
+      "build": "CodeZip",
+      "entrypoint": "gamemaster_orchestrator.py",
+      "codeLocation": "../gamemaster/",
+      "runtimeVersion": "PYTHON_3_14",
+      "networkMode": "PUBLIC",
+      "protocol": "HTTP",
+      "envVars": [
+        {
+          "name": "DICE_SERVER_URL",
+          "value": "https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A791112736005%3Aruntime%2Fgameprod_diceserver-FF2mLH5Ouf/invocations"
+        },
+        {
+          "name": "CHARACTER_AGENT_URL",
+          "value": "https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A791112736005%3Aruntime%2Fgameprod_characteragent-RQymse29IK/invocations"
+        },
+        {
+          "name": "RULES_AGENT_URL",
+          "value": "https://bedrock-agentcore.us-west-2.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-west-2%3A791112736005%3Aruntime%2Fgameprod_rulesagent-aSOtxMHm8T/invocations"
+        }
+      ],
+      "additionalPolicies": ["invoke-policy.json"]
+    }
+  ],
+  "memories": [
+    {
+      "name": "characters",
+      "eventExpiryDuration": 30,
+      "strategies": []
+    },
+    {
+      "name": "conversations",
+      "eventExpiryDuration": 30,
+      "strategies": []
+    }
+  ],
+  "knowledgeBases": [
+    {
+      "type": "AgentCoreKnowledgeBase",
+      "name": "rules",
+      "description": "Basic Rules",
+      "dataSources": [
+        {
+          "type": "S3",
+          "uri": "s3://gameprod-rules-791112736005/"
+        }
+      ]
+    }
+  ],
+  "credentials": [],
+  "evaluators": [],
+  "onlineEvalConfigs": [],
+  "agentCoreGateways": [],
+  "policyEngines": [],
+  "configBundles": [],
+  "abTests": [],
+  "harnesses": [],
+  "datasets": [],
+  "capacityProviders": [],
+  "payments": []
+}

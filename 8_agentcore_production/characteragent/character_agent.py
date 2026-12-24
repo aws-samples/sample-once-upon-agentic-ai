@@ -45,12 +45,25 @@ MEMORY_ID = os.environ["MEMORY_CHARACTERS_ID"]
 memory = boto3.client("bedrock-agentcore")
 
 def save_character(record: dict) -> None:
-    # TODO: Step 1 - Save the record as a memory record in the namespace /characters/<character_id>
-    pass
+    memory.create_event(
+        memoryId=MEMORY_ID,
+        eventTimestamp=datetime.now(timezone.utc),
+        namespace=f"/characters/{record['character_id']}",
+        content=[{"text": json.dumps(record)}]
+    )
 
 def load_characters() -> list[dict]:
-    # TODO: Step 2 - List the memory records under the namespace path /characters/ and decode their JSON content
-    pass
+    response = memory.list_events(
+        memoryId=MEMORY_ID,
+        namespace="/characters/",
+        maxResults=100
+    )
+    characters = []
+    for event in response.get("events", []):
+        for content in event.get("content", []):
+            if "text" in content:
+                characters.append(json.loads(content["text"]))
+    return characters
 
 @tool
 def find_character_by_name(name: str) -> dict:
@@ -200,5 +213,5 @@ Confirm creations and summarize found characters briefly: class, race, key stats
     )
 
 if __name__ == "__main__":
-    # TODO: Step 3 - Serve the create_agent factory with serve_a2a on all interfaces, with the agent card of an A2AServer built on the same factory
-    pass
+    a2a_server = A2AServer(agent_factory=create_agent)
+    serve_a2a(a2a_server, host="0.0.0.0")
